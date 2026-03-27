@@ -1,0 +1,143 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    background-color: #808080;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+body.modo-escuro h1 {
+    color: #000000;
+}
+
+.calculadora {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+}
+
+body.modo-escuro .calculadora {
+    background-color: #000000;
+}
+
+#visor {
+    width: 100%;
+    height: 60px;
+    font-size: 24px;
+    text-align: right;
+    border: none;
+    border-radius: 5px;
+    padding: 0%;
+    margin-bottom: 10px;
+    background-color: #e0e0e0;
+}
+
+body.modo-escuro #visor {
+    background-color: #333;
+    color: #ffffff;
+}
+
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 60px;
+    font-size: 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #e0e0e0;
+}
+
+body.modo-escuro button {
+    background-color: #333;
+    color: #ffffff;
+}
+
+button:hover {
+    background-color: #cccccc;
+}
+body.modo-escuro button:hover {
+    background-color: #444;
+}
+
+.botao-zero {
+    grid-column: span 2;
+}
+
+.botao-resultado {
+    grid-row: 4 / 6;
+    grid-column: 4;
+    height: 100%;
+}
+
+.botao-tema {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #e0e0e0;
+    color: #000000;
+}
+
+.container-historico {
+    margin-top: 20px;
+}
+
+.historico {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    list-style: none;
+}
+
+body.modo-escuro .historico {
+    background-color: #333;
+}
+
+.historico li {
+    padding: 8px;
+    border-bottom: 1px solid #333;
+    color: #000000;
+}
+
+body.modo-escuro .historico li {
+    color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+body.modo-escuro h2 {
+    color: #ffffff;
+}
+
+.botao-limpar {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #e0e0e0;
+    color: #000000;
+    font-size: 16px;
+}
+
+.botao-limpar:hover {
+    background-color: #cccccc;
+}
+
+body.modo-escuro .botao-limpar {
+    background-color: #333;
+}

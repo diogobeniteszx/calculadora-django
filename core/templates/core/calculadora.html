@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+{% block titulo %}Calculadora{% endblock %}
+{% block conteudo %}
+<div class="calculadora">
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" id="visor" name="expressao" value="{{ resultado|default_if_none:'' }}" readonly>
+        <div class="botoes">
+            <button type="button" onclick="limpar()">C</button>
+            <button type="button" onclick="voltar()"><</button>
+            <button type="button" onclick="adicionar('/')">/</button>
+            <button type="button" onclick="adicionar('*')">*</button>
+            <button type="button" onclick="adicionar('7')">7</button>
+            <button type="button" onclick="adicionar('8')">8</button>
+            <button type="button" onclick="adicionar('9')">9</button>
+            <button type="button" onclick="adicionar('-')">-</button>
+            <button type="button" onclick="adicionar('4')">4</button>
+            <button type="button" onclick="adicionar('5')">5</button>
+            <button type="button" onclick="adicionar('6')">6</button>
+            <button type="button" onclick="adicionar('+')">+</button>
+            <button type="button" onclick="adicionar('1')">1</button>
+            <button type="button" onclick="adicionar('2')">2</button>
+            <button type="button" onclick="adicionar('3')">3</button>
+            <button type="button" class="botao-zero" onclick="adicionar('0')">0</button>
+            <button type="button" onclick="adicionar('.')">.</button>
+            <button type="submit" class="botao-resultado">=</button>
+        </div>
+    </form>
+
+    <button id="botao-tema" class="botao-tema">Modo Escuro</button>
+
+    <div class="container-historico">
+        <h2>Histórico</h2>
+        <ul class="historico">
+            {% for c in historico %}
+                <li>{{ c.expressao }} = {{ c.resultado }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <form method="POST">
+    {% csrf_token %}
+    <button type="submit" name="limpar" class="botao-limpar">
+        Limpar Histórico
+    </button>
+</form>
+</div>
+{% endblock %}
